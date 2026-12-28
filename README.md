@@ -8,6 +8,8 @@ An end-to-end healthcare analytics portfolio project using Python, Pandas, Strea
 
 The app opens with a hospital-care welcome page, then provides six segment-wise analysis pages. A fixed sidebar contains segment navigation and context-relevant slicers. KPI cards and interactive Plotly charts update with the selected filters.
 
+{ https://apollo-hospitals-healthcare-analytics-dewwxnquzbiemhheqepbfm.streamlit.app }
+
 ## Business problem
 
 Missed appointments can reduce clinical capacity, affect continuity of care and create revenue opportunity costs. The analysis investigates appointment demand, patient attendance patterns, reminder engagement, patient segmentation, financial outcomes and service quality.
