@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Keep real appointment/doctor data out of public GitHub unless explicitly approved
+data/*.csv
+!data/README.md
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
