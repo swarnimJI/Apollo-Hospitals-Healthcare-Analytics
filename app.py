@@ -87,6 +87,29 @@ def inject_theme():
 
 inject_theme()
 
+# ----------------------------- CHART TYPOGRAPHY -----------------------------
+def style_chart(fig):
+    """Apply consistent dark, bold, readable typography to every Plotly chart."""
+    fig.update_layout(
+        template="plotly_white",
+        font=dict(family="Arial", size=13, color="#183247"),
+        title_font=dict(family="Arial Black", size=19, color="#102A43"),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        xaxis=dict(
+            title_font=dict(family="Arial", size=14, color="#183247"),
+            tickfont=dict(family="Arial", size=12, color="#183247"),
+            title_standoff=10,
+        ),
+        yaxis=dict(
+            title_font=dict(family="Arial", size=14, color="#183247"),
+            tickfont=dict(family="Arial", size=12, color="#183247"),
+            title_standoff=10,
+        ),
+        legend=dict(font=dict(family="Arial", size=12, color="#183247")),
+    )
+    return fig
+
 # ----------------------------- DATA LOADING -----------------------------
 def get_data():
     """Load the existing project CSVs from data/. No in-app upload controls."""
@@ -307,7 +330,7 @@ def plot_bar(data, x, y, title, y_title=None, horizontal=False, color=None):
     fig.update_layout(template="plotly_white", height=410, margin=dict(l=25,r=35,t=65,b=60),
                       yaxis_title=y_title or y, xaxis_title=x, font=dict(color=INK),
                       paper_bgcolor="white", plot_bgcolor="white")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
 
 def plot_line(data, x, y, title, y_title=None):
     if data is None or data.empty:
@@ -318,7 +341,7 @@ def plot_line(data, x, y, title, y_title=None):
                       hovertemplate="%{x}<br>Appointments: %{y:,.0f}<extra></extra>")
     fig.update_layout(template="plotly_white", height=410, margin=dict(l=25,r=20,t=65,b=45),
                       yaxis_title=y_title or y, font=dict(color=INK), paper_bgcolor="white", plot_bgcolor="white")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
 
 def rate_by(data, group_col):
     e = eligible_outcomes(data)
@@ -394,7 +417,7 @@ def page_business(data):
                          title="Appointment outcome share")
             fig.update_traces(textinfo="label+value+percent", textposition="outside")
             fig.update_layout(template="plotly_white", height=420, font=dict(color=INK), paper_bgcolor="white")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(style_chart(fig), use_container_width=True)
         st.dataframe(outcomes, use_container_width=True, hide_index=True)
     question("Q3. Which booking channels drive the highest volume and how does the channel mix look?")
     channels = value_counts_frame(data, "booking_channel")
@@ -489,11 +512,11 @@ def page_demographics(data):
             fig = px.box(x, x="specialty", y="patient_age", color="specialty",
                          title="Patient age distribution by selected specialty", points="outliers")
             fig.update_layout(template="plotly_white", height=430)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(style_chart(fig), use_container_width=True)
             fig = px.histogram(x, x="patient_age", color="specialty", barmode="overlay",
                                opacity=.65, title="Age distribution across selected specialties")
             fig.update_layout(template="plotly_white", height=430)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(style_chart(fig), use_container_width=True)
 
 def page_financial(data):
     st.markdown('<div class="section-heading">Segment 5 · Financial Performance</div><p class="section-note">Review realized revenue, estimated no-show fee opportunity, revenue mix and patient payment responsibility.</p>', unsafe_allow_html=True)
@@ -529,7 +552,7 @@ def page_financial(data):
             fig = px.pie(z, names="payment_mode", values="total_revenue", hole=.45, title="Revenue mix by payment mode")
             fig.update_traces(textinfo="label+value+percent", textposition="outside")
             fig.update_layout(template="plotly_white", height=430, font=dict(color=INK), paper_bgcolor="white")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(style_chart(fig), use_container_width=True)
     question("Q4. How does insurance coverage affect what patients pay out of pocket?")
     if {"insurance_coverage","patient_out_of_pocket"}.issubset(c.columns):
         z = c.groupby("insurance_coverage",dropna=False).agg(
@@ -549,7 +572,7 @@ def page_financial(data):
             fig.update_layout(barmode="group", template="plotly_white", title="Average insurance and patient payment by provider", height=420,
                               font=dict(color=INK), paper_bgcolor="white", plot_bgcolor="white")
             fig.update_traces(hovertemplate="%{x}<br>₹%{y:,.0f}<extra>%{fullData.name}</extra>")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(style_chart(fig), use_container_width=True)
 
 def page_service(data, doctors):
     st.markdown('<div class="section-heading">Segment 6 · Doctor Utilisation & Service Quality</div><p class="section-note">Review doctor capacity, patient waiting time, consultation experience and doctor experience versus fees.</p>', unsafe_allow_html=True)
@@ -581,7 +604,7 @@ def page_service(data, doctors):
                              trendline="ols", opacity=.55, title="Consultation duration vs patient satisfaction")
             fig.update_layout(template="plotly_white", height=430, font=dict(color=INK), paper_bgcolor="white", plot_bgcolor="white")
             fig.update_traces(hovertemplate="Consultation duration: %{x:.1f} min<br>Satisfaction: %{y:.2f}<extra></extra>")
-            st.plotly_chart(fig,use_container_width=True)
+            st.plotly_chart(style_chart(fig),use_container_width=True)
     question("Q4. How does doctor experience relate to the fee charged?")
     if doctors is None:
         st.info("Add apollo_doctors_dim.csv to the data folder or upload it in the sidebar to show doctor experience analysis.")
@@ -602,7 +625,7 @@ def page_service(data, doctors):
                                  trendline="ols",title="Doctor experience vs consultation fee")
                 fig.update_layout(template="plotly_white",height=390, font=dict(color=INK), paper_bgcolor="white", plot_bgcolor="white")
                 fig.update_traces(hovertemplate="Experience: %{x:.1f} years<br>Consultation fee: ₹%{y:,.0f}<extra></extra>")
-                st.plotly_chart(fig,use_container_width=True)
+                st.plotly_chart(style_chart(fig),use_container_width=True)
             corr = joined[["experience_years","consultation_fee"]].corr(method="pearson").iloc[0,1]
             st.metric("Experience vs fee Pearson correlation", f"{corr:.3f}")
     else:
