@@ -191,3 +191,11 @@ The public app will not have your local `data/` files because they are excluded 
 - Healthcare operations analytics
 - Interactive app development
 - Git and GitHub project deployment
+
+
+
+<img width="1466" height="747" alt="Screenshot 2026-12-28 212049" src="https://github.com/user-attachments/assets/f6960deb-b568-4ded-9d42-3d927867de42" />
+
+
+<img width="1152" height="842" alt="Screenshot 2026-12-28 212531" src="https://github.com/user-attachments/assets/61f70a98-3c48-4889-849b-efe7d6d84d5b" />
+
