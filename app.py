@@ -42,8 +42,15 @@ def inject_theme():
         html, body, [data-testid="stAppViewContainer"], .stApp {{ background: linear-gradient(135deg,#f5f9fb 0%,#edf5f7 55%,#f8fafb 100%) !important; color:{INK} !important; }}
         [data-testid="stAppViewContainer"] *, [data-testid="stSidebar"] * {{ color:inherit; }}
         .stMarkdown, .stMarkdown p, .stMarkdown li, label, [data-testid="stCaptionContainer"] {{ color:{INK}; }}
-        [data-testid="stToolbar"] button[title*="Deploy"], button[aria-label*="Deploy"], a[aria-label*="Deploy"] {{ display:none !important; }}
-        .block-container {{ padding-top:1.15rem; padding-bottom:2.5rem; max-width:1500px; }}
+        /* Hide Streamlit Cloud's top chrome (Fork / GitHub / menu bar). */
+        header[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu,
+        footer, [data-testid="stDecoration"], .stAppDeployButton {{ display:none !important; }}
+        .block-container {{ padding-top:1.35rem; padding-bottom:2.5rem; max-width:1500px; }}
+        /* Keep native controls readable in the fixed light theme. */
+        [data-baseweb="select"] > div, [data-baseweb="input"] > div,
+        [data-baseweb="textarea"] > div {{ background:#ffffff !important; color:{INK} !important; border-color:#d5e2e8 !important; }}
+        [data-baseweb="select"] *, [data-baseweb="input"] *, [data-baseweb="textarea"] * {{ color:{INK} !important; }}
+        [role="listbox"], [role="option"] {{ background:#ffffff !important; color:{INK} !important; }}
         [data-testid="stSidebar"] {{ background:linear-gradient(180deg,#eaf2f5,#f6fafb); border-right:1px solid #dce8ed; }}
         [data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3 {{ color:{NAVY}; }}
         .apollo-top {{ background:linear-gradient(110deg,{DEEP},{TEAL}); color:white; border-radius:18px;
@@ -165,9 +172,11 @@ def render_welcome():
     )
 
 def render_topbar():
+    banner = image_as_base64(ASSET_DIR / "apollo_hospital_banner.png")
+    photo_layer = f",url('data:image/png;base64,{banner}')" if banner else ""
     st.markdown(
-        """
-        <div class="apollo-top">
+        f"""
+        <div class="apollo-top" style="background-image:linear-gradient(90deg,rgba(5,34,51,.96) 0%,rgba(5,60,76,.82) 52%,rgba(5,60,76,.32) 100%){photo_layer};background-size:cover;background-position:center 48%;min-height:112px;">
           <div class="apollo-brand"><span>✚</span>APOLLO HOSPITALS</div>
           <div class="apollo-sub">Appointment & Patient Analytics</div>
         </div>
