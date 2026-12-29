@@ -75,6 +75,10 @@ Apollo_Hospitals_Analytics_Portfolio/
         └── README.md
 ```
 
+
+<img width="3056" height="5280" alt="swarnimji-apollo-hospitals-healthcare-analytics-diagram" src="https://github.com/user-attachments/assets/10d7ab3c-245d-4a8b-bb89-65f00a233839" />
+
+
 The original Jupyter notebook is preserved as a separate source-of-analysis file. The Streamlit app is a separate application and does not alter the notebook's code.
 
 ## Data files
